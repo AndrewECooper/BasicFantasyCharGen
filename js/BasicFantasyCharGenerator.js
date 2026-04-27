@@ -192,7 +192,7 @@ class BasicFantasyCharGenerator {
             FighterMage: {
                 name: "FighterMage",
                 minAbilities: {"Strength": 9, "Intelligence": 9},
-                hitDie: 4,
+                hitDie: 8,
                 spells: [
                     "None",
                     "1","2","2/1","2/2","2/2/1","3/2/2",
@@ -234,7 +234,7 @@ class BasicFantasyCharGenerator {
             MageThief: {
                 name: "MageThief",
                 minAbilities: {"Intelligence": 9, "Dexterity": 9},
-                hitDie: 4,
+                hitDie: 6,
                 spells: [
                     "None",
                     "1","2","2/1","2/2","2/2/1","3/2/2",
