@@ -274,7 +274,7 @@ class BasicFantasyCharGenerator {
         this.hitDieType = 0;
         this.hitPoints = 0;
         this.spells = "None";
-        this.specialAbilities = new Array();
+        this.specialAbilities = [];
         this.setThiefSkills();
         
         this.attributes = {
@@ -334,13 +334,9 @@ class BasicFantasyCharGenerator {
     }
 
     switchScores(firstScoreName, secondScore) {
-        let tmp = this.attributes[firstScoreName];
-        console.log("Switching Scores: ", {firstScoreName: this.attributes[firstScoreName], "secondScore": this.attributes[secondScore.key], "Temp": tmp});
+        const tmp = this.attributes[firstScoreName];
         this.attributes[firstScoreName] = secondScore.value;
-        console.log("Switching Scores: ", {firstScoreName: this.attributes[firstScoreName], "secondScore": this.attributes[secondScore.key], "Temp": tmp});
         this.attributes[secondScore.key] = tmp;
-        console.log("Switching Scores: ", {firstScoreName: this.attributes[firstScoreName], "secondScore": this.attributes[secondScore.key], "Temp": tmp});
-        console.log("Final Attributes: ", this.attributes);
     }
 
 
@@ -385,14 +381,11 @@ class BasicFantasyCharGenerator {
         //Do stuff here.
     }
     
-    calculateInfo(rerollHitPoints) {
-        rerollHitPoints = true;
-        
+    calculateInfo(rerollHitPoints = true) {
         this.determineHitDieType();
         if (rerollHitPoints) {
             this.hitPoints = this.rollHitPoints();
         }
-        this.hitPoints = this.rollHitPoints();
         this.setSpells();
         this.setThiefSkills();
         this.setBaseAttackBonus();
@@ -402,15 +395,13 @@ class BasicFantasyCharGenerator {
     
     classAllowed(className) {
         if (!(className in this.classes)) return false;
-        
-        for (var attr in this.classes[className].minAbilities) {
-            if (attr in this.classes[className].minAbilities) {
-                if (this.attributes[attr].score < this.classes[className].minAbilities[attr]) return false;
-            }
+
+        for (const attr in this.classes[className].minAbilities) {
+            if (this.attributes[attr].score < this.classes[className].minAbilities[attr]) return false;
         }
-        
+
         if (this.races[this.race].allowedClasses.indexOf(className) === -1) return false;
-        
+
         return true;
     }
             
@@ -470,11 +461,9 @@ class BasicFantasyCharGenerator {
     }
     
     rollHitPoints() {
-        var value = 0;
-        var tmp = 0;
-        
-        for (var x = 1; x <= this.level; ++x) {
-            tmp = this.rollDie(this.hitDieType) + this.attributes.Constitution.bonus;
+        let value = 0;
+        for (let x = 1; x <= this.level; ++x) {
+            let tmp = this.rollDie(this.hitDieType) + this.attributes.Constitution.bonus;
             if (tmp < 1) tmp = 1;
             value += tmp;
         }
@@ -508,10 +497,8 @@ class BasicFantasyCharGenerator {
     }
     
     generateAttribute(attr) {
-        var oldValue = 0;
-        var valid;
-        
-        oldValue = this.attributes[attr].score;
+        const oldValue = this.attributes[attr].score;
+        let valid;
         do {
             this.setAttribute(attr, this.rollScore());
             if (this.classAllowed(this.class.name)) {
@@ -538,30 +525,25 @@ class BasicFantasyCharGenerator {
     }
     
     getRangedAttackBonus() {
-        var result = 0;
-        result = this.baseAttackBonus + this.attributes.Dexterity.bonus;
+        let result = this.baseAttackBonus + this.attributes.Dexterity.bonus;
         if (this.race === "Halfling") result += 1;
         return result;
     }
     
-    getAC() {
-        return 10 + this.attributes.Dexterity.bonus;
-    }
-    
     getDeathRaySave() {
-        var result = this.savingThrows.deathRay;
+        let result = this.savingThrows.deathRay;
         if(this.race === "Dwarf" || this.race === "Halfling") result -= 4;
         return result;
     }
     
     getMagicWandsSave() {
-        var result = this.savingThrows.magicWands;
+        let result = this.savingThrows.magicWands;
         if(this.race === "Dwarf" || this.race === "Halfling") result -= 4;
         return result;
     }
     
     getParalysisSave() {
-        var result = this.savingThrows.paralysis;
+        let result = this.savingThrows.paralysis;
         
         if(this.race === "Dwarf" || this.race === "Halfling") result -= 4;
         if(this.race === "Elf") result -= 1;
@@ -570,13 +552,13 @@ class BasicFantasyCharGenerator {
     }
     
     getDragonBreathSave() {
-        var result = this.savingThrows.dragonBreath;
+        let result = this.savingThrows.dragonBreath;
         if(this.race === "Dwarf" || this.race === "Halfling") result -= 3;
         return result;
     }
     
     getSpellsSave() {
-        var result = this.savingThrows.spells;
+        let result = this.savingThrows.spells;
         
         if(this.race === "Halfling") result -= 4;
         if(this.race === "Dwarf") result -= 3;
