@@ -31,10 +31,11 @@
                         <h5><label for="character_class_select">Class</label></h5>
                         <select id="character_class_select">
                             <option value="Fighter" selected>Fighter</option>
-                            <option value="Mage">Mage</option>
+                            <option value="Mage">Magic-User</option>
                             <option value="Thief">Thief</option>
                             <option value="Cleric">Cleric</option>
-                            <option value="FighterMage" disabled>FighterMage</option>
+                            <option value="FighterMage" disabled>Fighter/Magic-User</option>
+                            <option value="MageThief" disabled>Magic-User/Thief</option>
                         </select>
                     </div>
                     <div class="cell large-4 medium-4">
@@ -70,6 +71,13 @@
                         <button type="button" class="button" id="reroll_hp">Reroll HP</button>
                         <input type="checkbox" id="switch_primary" style="margin-left: 15px">
                         <label for="switch_primary">Switch highest score with Primary attribute.</label>
+                    </fieldset>
+                    <fieldset class="cell large-12 medium-12 swap-row">
+                        <span>Swap</span>
+                        <select id="swap_a"></select>
+                        <span>with</span>
+                        <select id="swap_b"></select>
+                        <button type="button" class="button" id="swap_button">Swap</button>
                     </fieldset>
                 </div>
             </div>

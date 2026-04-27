@@ -120,6 +120,14 @@ table td { padding: 0.25rem 0.5rem; }
 
 #reroll_hp { margin-left: 0.5rem; }
 
+.swap-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.swap-row select { width: auto; min-width: 8rem; }
+
 @media print {
     body { font-size: 11pt; color: #000; background: #fff; }
     .grid-container { max-width: none; padding: 0; }

@@ -192,7 +192,7 @@ class BasicFantasyCharGenerator {
             FighterMage: {
                 name: "FighterMage",
                 minAbilities: {"Strength": 9, "Intelligence": 9},
-                hitDie: 8,
+                hitDie: 4,
                 spells: [
                     "None",
                     "1","2","2/1","2/2","2/2/1","3/2/2",
@@ -230,9 +230,51 @@ class BasicFantasyCharGenerator {
                     vampire: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
                     ghost: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"]
                 }
+            },
+            MageThief: {
+                name: "MageThief",
+                minAbilities: {"Intelligence": 9, "Dexterity": 9},
+                hitDie: 4,
+                spells: [
+                    "None",
+                    "1","2","2/1","2/2","2/2/1","3/2/2",
+                    "3/2/2/1","3/3/2/2","3/3/2/2/1","4/3/3/2/2",
+                    "4/4/3/2/2/1","4/4/3/3/2/2","4/4/4/3/2/2",
+                    "4/4/4/3/3/2","5/4/4/3/3/2","5/5/4/3/3/2",
+                    "5/5/4/4/3/3","6/5/4/4/3/3","6/5/5/4/3/3",
+                    "6/5/5/4/4/3"
+                ],
+                thiefSkills: {
+                    openLocks: [0,25,30,35,40,45,50,55,60,65,68,71,74,77,80,83,84,85,86,87,88],
+                    removeTraps: [0,20,25,30,35,40,45,50,55,60,63,66,69,72,75,78,79,80,81,82,83],
+                    pickPockets: [0,30,35,40,45,50,55,60,65,70,74,78,82,86,90,94,95,96,97,98,99],
+                    moveSilently: [0,25,30,35,40,45,50,55,60,65,68,71,74,77,80,83,85,87,89,91,93],
+                    climbWalls: [0,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99],
+                    hide: [0,10,15,20,25,30,35,40,45,50,53,56,59,62,65,68,69,70,71,72,73],
+                    listen: [0,30,34,38,42,46,50,54,58,62,65,68,71,74,77,80,83,86,89,92,95]
+                },
+                attackBonus: [0,1,1,2,2,3,3,4,4,5,5,5,6,6,6,7,7,7,8,8,8],
+                savingThrows: {
+                    deathRay: [0,13,12,12,11,11,11,11,10,10,9,9,9,9,8,8,7,7,7,7,6],
+                    magicWands: [0,14,14,14,13,13,12,12,11,11,10,10,10,10,9,9,8,8,7,7,6],
+                    paralysis: [0,13,12,12,12,12,11,11,10,10,9,9,9,9,8,8,7,7,6,6,5],
+                    dragonBreath: [0,16,15,15,14,14,13,13,12,12,11,11,10,10,9,9,8,8,7,7,6],
+                    spells: [0,15,14,14,13,13,13,13,12,12,11,11,11,11,10,10,9,9,9,9,8]
+                },
+                turnUndead: {
+                    skeleton: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    zombie: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    ghoul: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    wight: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    wraith: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    mummy: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    spectre: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    vampire: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    ghost: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"]
+                }
             }
         };
-        
+
         this.races = {
             Human: {
                 specialAbilities: [
@@ -255,7 +297,7 @@ class BasicFantasyCharGenerator {
                     "Immune to paralyzing attack of ghouls.",
                     "Reduce surprise chance by 1 in 1d6."
                 ],
-                allowedClasses: ["Fighter", "Mage", "Thief", "Cleric", "FighterMage"]
+                allowedClasses: ["Fighter", "Mage", "Thief", "Cleric", "FighterMage", "MageThief"]
             },
             Halfling: {
                 specialAbilities: [
@@ -306,6 +348,15 @@ class BasicFantasyCharGenerator {
             vampire: "No",
             ghost: "No"
         };
+    }
+
+    swapAttributes(attr1, attr2) {
+        if (attr1 === attr2) return;
+        if (!(attr1 in this.attributes) || !(attr2 in this.attributes)) return;
+        const tmp = this.attributes[attr1];
+        this.attributes[attr1] = this.attributes[attr2];
+        this.attributes[attr2] = tmp;
+        this.calculateInfo(false);
     }
 
     setSwitchPrimary(value) {

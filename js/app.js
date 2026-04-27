@@ -4,7 +4,9 @@
     const ABILITIES = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
     const TURN_UNDEAD_KEYS = ['skeleton', 'zombie', 'ghoul', 'wight', 'wraith', 'mummy', 'spectre', 'vampire', 'ghost'];
     const THIEF_SKILL_KEYS = ['openLocks', 'removeTraps', 'pickPockets', 'moveSilently', 'climbWalls', 'hide', 'listen'];
-    const SPELLCASTERS = new Set(['Mage', 'Cleric', 'FighterMage']);
+    const SPELLCASTERS = new Set(['Mage', 'Cleric', 'FighterMage', 'MageThief']);
+    const COMBO_CLASSES = new Set(['FighterMage', 'MageThief']);
+    const THIEF_CLASSES = new Set(['Thief', 'MageThief']);
     const STORAGE_KEY = 'bfcg.character.v1';
 
     const cg = new BasicFantasyCharGenerator();
@@ -30,6 +32,9 @@
 
         const scores = Array.from({ length: 16 }, (_, i) => i + 3);
         for (const attr of ABILITIES) populateSelect(abilitySelect(attr), scores, 10);
+
+        populateSelect($('#swap_a'), ABILITIES, ABILITIES[0]);
+        populateSelect($('#swap_b'), ABILITIES, ABILITIES[1]);
     }
 
     function setText(id, value) {
@@ -62,7 +67,7 @@
     function reloadClassSelect() {
         for (const opt of $('#character_class_select').options) {
             const allowed = cg.classAllowed(opt.value);
-            opt.disabled = (!allowed && !cg.switchPrimary) || (!allowed && opt.value === 'FighterMage');
+            opt.disabled = (!allowed && !cg.switchPrimary) || (!allowed && COMBO_CLASSES.has(opt.value));
         }
     }
 
@@ -89,7 +94,7 @@
         const show = {
             spells: SPELLCASTERS.has(cls),
             turning: cls === 'Cleric',
-            thief: cls === 'Thief',
+            thief: THIEF_CLASSES.has(cls),
         };
         for (const [panel, visible] of Object.entries(show)) {
             const el = document.querySelector(`.panel[data-panel="${panel}"]`);
@@ -221,6 +226,12 @@
 
         $('#reroll_hp').addEventListener('click', () => {
             cg.rerollHitPoints();
+            updateSheet();
+        });
+
+        $('#swap_button').addEventListener('click', () => {
+            cg.swapAttributes($('#swap_a').value, $('#swap_b').value);
+            syncAttributeSelects();
             updateSheet();
         });
 
