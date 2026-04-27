@@ -120,8 +120,13 @@
         setText('base_attack_bonus', cg.baseAttackBonus);
         setText('melee_attack_bonus', cg.getMeleeAttackBonus());
         setText('ranged_attack_bonus', cg.getRangedAttackBonus());
+        setText('ac_unarmored', cg.getUnarmoredAC());
         setText('ac_bonus', formatBonus(cg.attributes.Dexterity.bonus));
+        setText('initiative', formatBonus(cg.getInitiativeBonus()));
         setText('hit_points', cg.getTotalHP());
+        setText('starting_gold', cg.startingGold);
+        const halflingNote = document.getElementById('halfling_ac_note');
+        if (halflingNote) halflingNote.hidden = cg.race !== 'Halfling';
         setText('spells_per_level', cg.spells);
         setText('death', cg.getDeathRaySave());
         setText('wands', cg.getMagicWandsSave());
@@ -148,6 +153,7 @@
             switchPrimary: cg.switchPrimary,
             attributes: attrs,
             hitPoints: cg.hitPoints,
+            startingGold: cg.startingGold,
         };
     }
 
@@ -182,6 +188,7 @@
             }
         }
         if (typeof state.hitPoints === 'number') cg.hitPoints = state.hitPoints;
+        if (typeof state.startingGold === 'number') cg.startingGold = state.startingGold;
         cg.setSwitchPrimary(!!state.switchPrimary);
         return true;
     }
@@ -226,6 +233,11 @@
 
         $('#reroll_hp').addEventListener('click', () => {
             cg.rerollHitPoints();
+            updateSheet();
+        });
+
+        $('#roll_starting_gold').addEventListener('click', () => {
+            cg.rollStartingGold();
             updateSheet();
         });
 

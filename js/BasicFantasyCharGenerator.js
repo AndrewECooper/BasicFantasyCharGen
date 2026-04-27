@@ -318,6 +318,7 @@ class BasicFantasyCharGenerator {
         this.hitPoints = 0;
         this.spells = "None";
         this.specialAbilities = [];
+        this.startingGold = 0;
         this.setThiefSkills();
         
         this.attributes = {
@@ -576,6 +577,21 @@ class BasicFantasyCharGenerator {
         return value;
     }
     
+    rollStartingGold() {
+        this.startingGold = (this.rollDie(6) + this.rollDie(6) + this.rollDie(6)) * 10;
+        return this.startingGold;
+    }
+
+    getInitiativeBonus() {
+        let result = this.attributes.Dexterity.bonus;
+        if (this.race === "Halfling") result += 1;
+        return result;
+    }
+
+    getUnarmoredAC() {
+        return 11 + this.attributes.Dexterity.bonus;
+    }
+
     getMeleeAttackBonus() {
         return this.baseAttackBonus + this.attributes.Strength.bonus;
     }
