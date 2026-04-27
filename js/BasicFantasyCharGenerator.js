@@ -544,6 +544,7 @@ class BasicFantasyCharGenerator {
     getMagicWandsSave() {
         let result = this.savingThrows.magicWands;
         if(this.race === "Dwarf" || this.race === "Halfling") result -= 4;
+        if(this.race === "Elf") result -= 2;
         return result;
     }
     
@@ -564,11 +565,10 @@ class BasicFantasyCharGenerator {
     
     getSpellsSave() {
         let result = this.savingThrows.spells;
-        
-        if(this.race === "Halfling") result -= 4;
-        if(this.race === "Dwarf") result -= 3;
+
+        if(this.race === "Dwarf" || this.race === "Halfling") result -= 4;
         if(this.race === "Elf") result -= 2;
-        
+
         return result;
     }
 }
