@@ -148,6 +148,69 @@ class BasicFantasyCharGenerator {
                     ghost: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"]
                 }
             },
+            Druid: {
+                name: "Druid",
+                minAbilities: {"Wisdom": 9, "Charisma": 9},
+                hitDie: 6,
+                specialAbilities: [
+                    {level: 1, text: "May only wear non-metal armor and use non-metal shields."},
+                    {level: 1, text: "Weapons: club, sickle, dart, spear, dagger, scimitar, sling, staff, shortbow."},
+                    {level: 1, text: "Speaks Druidic, a secret language known only to other druids."},
+                    {level: 2, text: "Casts druid spells (as Cleric progression, starting 2nd level)."},
+                    {level: 2, text: "Control Animals (as Cleric's Turn Undead, against animals by HD)."},
+                    {level: 3, text: "Identify plants, animals, and clean water without error."},
+                    {level: 3, text: "Move through natural overgrowth at normal rate, leaving no trace (pass without trace)."}
+                ],
+                spells: [
+                    "None", "None",
+                    "1","2","2/1","2/2","2/2/1","3/2/2",
+                    "3/2/2/1","3/3/2/2","3/3/2/2/1","4/3/3/2/2",
+                    "4/4/3/2/2/1","4/4/3/3/2/2","4/4/4/3/2/2",
+                    "4/4/4/3/3/2","5/4/4/3/3/2","5/5/4/3/3/2",
+                    "5/5/4/4/3/3","6/5/4/4/3/3","6/5/5/4/3/3"
+                ],
+                thiefSkills: {
+                    openLocks: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    removeTraps: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    pickPockets: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    moveSilently: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    climbWalls: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    hide: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                    listen: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+                },
+                attackBonus: [0,1,1,2,2,3,3,4,4,5,5,5,6,6,6,7,7,7,8,8,8],
+                savingThrows: {
+                    deathRay: [0,11,10,10,9,9,9,9,8,8,8,8,7,7,7,7,6,6,6,6,5],
+                    magicWands: [0,12,11,11,10,10,10,10,9,9,9,9,8,8,8,8,7,7,7,7,6],
+                    paralysis: [0,14,13,13,13,13,12,12,12,12,11,11,11,11,10,10,10,10,9,9,9],
+                    dragonBreath: [0,16,15,15,15,15,14,14,14,14,13,13,13,13,12,12,12,12,11,11,11],
+                    spells: [0,15,14,14,14,14,13,13,13,13,12,12,12,12,11,11,11,11,10,10,10]
+                },
+                turnUndead: {
+                    skeleton: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    zombie: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    ghoul: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    wight: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    wraith: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    mummy: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    spectre: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    vampire: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"],
+                    ghost: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No","No"]
+                },
+                controlAnimals: {
+                    hd0:  ["No",   9,   7,   5,   3,   2, "I", "I", "I", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C"],
+                    hd1:  ["No",  13,  11,   9,   7,   5,   3,   2, "I", "I", "I", "C", "C", "C", "C", "C", "C", "C", "C", "C", "C"],
+                    hd2:  ["No",  17,  15,  13,  11,   9,   7,   5,   3,   2, "I", "I", "I", "C", "C", "C", "C", "C", "C", "C", "C"],
+                    hd3:  ["No",  19,  18,  17,  15,  13,  11,   9,   7,   5,   3,   2, "I", "I", "I", "C", "C", "C", "C", "C", "C"],
+                    hd4:  ["No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7,   5,   3,   2, "I", "I", "I", "C", "C", "C", "C"],
+                    hd5:  ["No","No","No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7,   5,   3,   2, "C", "C", "C", "B", "B"],
+                    hd6:  ["No","No","No","No","No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7,   5,   3,   2, "C", "C", "C"],
+                    hd7:  ["No","No","No","No","No","No","No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7,   5,   3,   2, "C"],
+                    hd8:  ["No","No","No","No","No","No","No","No","No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7,   5,   3],
+                    hd9:  ["No","No","No","No","No","No","No","No","No","No","No","No",  20,  19,  18,  17,  15,  13,  11,   9,   7],
+                    hd10: ["No","No","No","No","No","No","No","No","No","No","No","No","No","No",  20,  19,  18,  17,  15,  13,  11]
+                }
+            },
             Cleric: {
                 name: "Cleric",
                 minAbilities: {"Wisdom": 9},
@@ -280,7 +343,7 @@ class BasicFantasyCharGenerator {
                 specialAbilities: [
                     "+10% experience point bonus."
                 ],
-                allowedClasses: ["Fighter", "Mage", "Thief", "Cleric"]
+                allowedClasses: ["Fighter", "Mage", "Thief", "Cleric", "Druid"]
             },
             Dwarf: {
                 specialAbilities: [
@@ -349,6 +412,11 @@ class BasicFantasyCharGenerator {
             vampire: "No",
             ghost: "No"
         };
+
+        this.controlAnimals = {
+            hd0: "No", hd1: "No", hd2: "No", hd3: "No", hd4: "No",
+            hd5: "No", hd6: "No", hd7: "No", hd8: "No", hd9: "No", hd10: "No"
+        };
     }
 
     swapAttributes(attr1, attr2) {
@@ -381,6 +449,9 @@ class BasicFantasyCharGenerator {
                 if (sorted[0].key != "Dexterity") this.switchScores("Dexterity", sorted[0]);
                 break;
             case "Cleric":
+                if (sorted[0].key != "Wisdom") this.switchScores("Wisdom", sorted[0]);
+                break;
+            case "Druid":
                 if (sorted[0].key != "Wisdom") this.switchScores("Wisdom", sorted[0]);
                 break;
         }
@@ -423,11 +494,19 @@ class BasicFantasyCharGenerator {
     setRace(race) {
         if (!(race in this.races)) return;
         if (this.races[race].allowedClasses.indexOf(this.class.name) === -1) return;
-        
+
         this.race = race;
-        this.specialAbilities = this.races[race].specialAbilities;
+        this.setSpecialAbilities();
         this.determineHitDieType();
         this.raceChanged();
+    }
+
+    setSpecialAbilities() {
+        const raceAbilities = this.races[this.race].specialAbilities;
+        const classAbilities = (this.class.specialAbilities || [])
+            .filter(a => a.level <= this.level)
+            .map(a => a.text);
+        this.specialAbilities = raceAbilities.concat(classAbilities);
     }
     
     raceChanged() {
@@ -444,6 +523,8 @@ class BasicFantasyCharGenerator {
         this.setBaseAttackBonus();
         this.setSavingThrows();
         this.setTurnUndead();
+        this.setControlAnimals();
+        this.setSpecialAbilities();
     }
     
     classAllowed(className) {
@@ -507,6 +588,13 @@ class BasicFantasyCharGenerator {
         this.turnUndead.spectre = this.class.turnUndead.spectre[this.level];
         this.turnUndead.vampire = this.class.turnUndead.vampire[this.level];
         this.turnUndead.ghost = this.class.turnUndead.ghost[this.level];
+    }
+
+    setControlAnimals() {
+        const table = this.class.controlAnimals;
+        for (const hd of ["hd0","hd1","hd2","hd3","hd4","hd5","hd6","hd7","hd8","hd9","hd10"]) {
+            this.controlAnimals[hd] = table ? table[hd][this.level] : "No";
+        }
     }
             
     setSpells() {

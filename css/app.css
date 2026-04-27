@@ -171,7 +171,8 @@ table td { padding: 0.25rem 0.5rem; }
     }
     .panel[data-panel="spells"],
     .panel[data-panel="turning"],
-    .panel[data-panel="thief"] {
+    .panel[data-panel="thief"],
+    .panel[data-panel="control_animals"] {
         grid-column: span 4;
     }
 }

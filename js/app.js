@@ -4,9 +4,10 @@
     const ABILITIES = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
     const TURN_UNDEAD_KEYS = ['skeleton', 'zombie', 'ghoul', 'wight', 'wraith', 'mummy', 'spectre', 'vampire', 'ghost'];
     const THIEF_SKILL_KEYS = ['openLocks', 'removeTraps', 'pickPockets', 'moveSilently', 'climbWalls', 'hide', 'listen'];
-    const SPELLCASTERS = new Set(['Mage', 'Cleric', 'FighterMage', 'MageThief']);
+    const SPELLCASTERS = new Set(['Mage', 'Cleric', 'Druid', 'FighterMage', 'MageThief']);
     const COMBO_CLASSES = new Set(['FighterMage', 'MageThief']);
     const THIEF_CLASSES = new Set(['Thief', 'MageThief']);
+    const CONTROL_ANIMAL_KEYS = ['hd0','hd1','hd2','hd3','hd4','hd5','hd6','hd7','hd8','hd9','hd10'];
     const STORAGE_KEY = 'bfcg.character.v1';
 
     const cg = new BasicFantasyCharGenerator();
@@ -95,6 +96,7 @@
             spells: SPELLCASTERS.has(cls),
             turning: cls === 'Cleric',
             thief: THIEF_CLASSES.has(cls),
+            control_animals: cls === 'Druid',
         };
         for (const [panel, visible] of Object.entries(show)) {
             const el = document.querySelector(`.panel[data-panel="${panel}"]`);
@@ -136,6 +138,7 @@
 
         for (const k of TURN_UNDEAD_KEYS) setText(k, cg.turnUndead[k]);
         for (const k of THIEF_SKILL_KEYS) setText(k, cg.thiefSkills[k]);
+        for (const k of CONTROL_ANIMAL_KEYS) setText(k, cg.controlAnimals[k]);
 
         renderSpecialAbilities();
 
