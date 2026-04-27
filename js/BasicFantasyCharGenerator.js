@@ -1,5 +1,6 @@
 class BasicFantasyCharGenerator {
     constructor() {
+        this.name = "";
         this.switchPrimary = false;
         this.abilityBonuses = [0,0,0,-3,-2,-2,-1,-1,-1,0,0,0,0,1,1,1,2,2,3]; 
         this.classes = {
@@ -460,6 +461,10 @@ class BasicFantasyCharGenerator {
         this.spells = this.class.spells[this.level];
     }
     
+    rerollHitPoints() {
+        this.hitPoints = this.rollHitPoints();
+    }
+
     rollHitPoints() {
         let value = 0;
         for (let x = 1; x <= this.level; ++x) {

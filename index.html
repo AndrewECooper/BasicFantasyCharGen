@@ -9,9 +9,15 @@
     </head>
     <body>
         <div class="grid-container">
-            <h2>Basic Fantasy Character Generator</h2>
-            <div class="callout">
+            <h1 class="page-title no-print">Basic Fantasy Character Generator</h1>
+            <h2 id="character_headline" class="character-headline"></h2>
+
+            <div class="callout no-print">
                 <div class="grid-x">
+                    <div class="cell large-12 medium-12">
+                        <h5><label for="character_name">Character Name</label></h5>
+                        <input type="text" id="character_name" placeholder="Untitled" autocomplete="off">
+                    </div>
                     <div class="cell large-4 medium-4">
                         <h5><label for="character_race_select">Race</label></h5>
                         <select id="character_race_select">
@@ -36,31 +42,32 @@
                         <select id="character_level_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_strength_select">Strength</label>
+                        <label for="character_strength_select">Strength <span class="modifier" id="strength_mod"></span></label>
                         <select id="character_strength_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_dexterity_select">Dexterity</label>
+                        <label for="character_dexterity_select">Dexterity <span class="modifier" id="dexterity_mod"></span></label>
                         <select id="character_dexterity_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_constitution_select">Constitution</label>
+                        <label for="character_constitution_select">Constitution <span class="modifier" id="constitution_mod"></span></label>
                         <select id="character_constitution_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_intelligence_select">Intelligence</label>
+                        <label for="character_intelligence_select">Intelligence <span class="modifier" id="intelligence_mod"></span></label>
                         <select id="character_intelligence_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_wisdom_select">Wisdom</label>
+                        <label for="character_wisdom_select">Wisdom <span class="modifier" id="wisdom_mod"></span></label>
                         <select id="character_wisdom_select"></select>
                     </div>
                     <div class="cell large-2 medium-4">
-                        <label for="character_charisma_select">Charisma</label>
+                        <label for="character_charisma_select">Charisma <span class="modifier" id="charisma_mod"></span></label>
                         <select id="character_charisma_select"></select>
                     </div>
                     <fieldset class="cell large-12 medium-12">
                         <button type="button" class="button" id="roll_ability_scores">Roll Scores</button>
+                        <button type="button" class="button" id="reroll_hp">Reroll HP</button>
                         <input type="checkbox" id="switch_primary" style="margin-left: 15px">
                         <label for="switch_primary">Switch highest score with Primary attribute.</label>
                     </fieldset>
@@ -68,7 +75,7 @@
             </div>
 
             <div class="grid-x">
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="combat">
                     <h5>Combat</h5>
                     <div class="callout" id="combat_stats">
                         <table>
@@ -81,7 +88,7 @@
                     </div>
                 </div>
 
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="saves">
                     <h5>Saving Throws</h5>
                     <div class="callout" id="saving_throws">
                         <table>
@@ -94,14 +101,14 @@
                     </div>
                 </div>
 
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="spells">
                     <h5>Spells per Level</h5>
                     <div class="callout" id="spells_list">
                         <span id="spells_per_level">None</span>
                     </div>
                 </div>
 
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="turning">
                     <h5>Turning Undead</h5>
                     <div class="callout" id="turning">
                         <table>
@@ -118,7 +125,7 @@
                     </div>
                 </div>
 
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="thief">
                     <h5>Thief Skills</h5>
                     <div class="callout" id="thief_skills">
                         <table>
@@ -133,13 +140,13 @@
                     </div>
                 </div>
 
-                <div class="cell large-4 medium-4">
+                <div class="cell large-4 medium-4 panel" data-panel="abilities">
                     <h5>Special Abilities</h5>
                     <div class="callout" id="special_abilities"></div>
                 </div>
             </div>
 
-            <p>Questions or problems can be emailed to <a href="mailto:andrew@andrewcooperonline.com">Andrew Cooper</a></p>
+            <p class="no-print">Questions or problems can be emailed to <a href="mailto:andrew@andrewcooperonline.com">Andrew Cooper</a></p>
         </div>
 
         <script src="js/BasicFantasyCharGenerator.js"></script>

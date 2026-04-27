@@ -24,8 +24,31 @@ body {
     padding: 1rem;
 }
 
+h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
 h2 { margin-top: 0; }
 h5 { margin: 0 0 0.5rem; }
+
+.character-headline {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: #333;
+    font-weight: 500;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.modifier {
+    color: var(--muted);
+    font-weight: normal;
+    font-size: 0.9em;
+}
 
 .grid-x {
     display: grid;
@@ -93,4 +116,48 @@ table td { padding: 0.25rem 0.5rem; }
 #special_abilities ul {
     margin: 0;
     padding-left: 1.2em;
+}
+
+#reroll_hp { margin-left: 0.5rem; }
+
+@media print {
+    body { font-size: 11pt; color: #000; background: #fff; }
+    .grid-container { max-width: none; padding: 0; }
+    .no-print { display: none !important; }
+
+    .character-headline {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 0.75rem;
+    }
+
+    .grid-x {
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        page-break-inside: avoid;
+    }
+
+    .panel { page-break-inside: avoid; }
+
+    .callout {
+        border: 1px solid #999;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.5rem;
+        background: #fff;
+    }
+
+    h5 { font-size: 1rem; margin-bottom: 0.25rem; }
+    table td { padding: 0.1rem 0.5rem; }
+
+    .panel[data-panel="combat"],
+    .panel[data-panel="saves"],
+    .panel[data-panel="abilities"] {
+        grid-column: span 4;
+    }
+    .panel[data-panel="spells"],
+    .panel[data-panel="turning"],
+    .panel[data-panel="thief"] {
+        grid-column: span 4;
+    }
 }

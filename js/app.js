@@ -4,6 +4,8 @@
     const ABILITIES = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma'];
     const TURN_UNDEAD_KEYS = ['skeleton', 'zombie', 'ghoul', 'wight', 'wraith', 'mummy', 'spectre', 'vampire', 'ghost'];
     const THIEF_SKILL_KEYS = ['openLocks', 'removeTraps', 'pickPockets', 'moveSilently', 'climbWalls', 'hide', 'listen'];
+    const SPELLCASTERS = new Set(['Mage', 'Cleric', 'FighterMage']);
+    const STORAGE_KEY = 'bfcg.character.v1';
 
     const cg = new BasicFantasyCharGenerator();
 
@@ -33,6 +35,10 @@
     function setText(id, value) {
         const el = document.getElementById(id);
         if (el) el.textContent = value;
+    }
+
+    function formatBonus(n) {
+        return n >= 0 ? `+${n}` : String(n);
     }
 
     function renderSpecialAbilities() {
@@ -72,15 +78,44 @@
         for (const attr of ABILITIES) abilitySelect(attr).value = cg.attributes[attr].score;
     }
 
+    function updateHeadline() {
+        const name = cg.name.trim() || 'Untitled';
+        const cls = cg.class.name;
+        $('#character_headline').textContent = `${name} — ${cg.race} ${cls}, Level ${cg.level}`;
+    }
+
+    function updatePanelVisibility() {
+        const cls = cg.class.name;
+        const show = {
+            spells: SPELLCASTERS.has(cls),
+            turning: cls === 'Cleric',
+            thief: cls === 'Thief',
+        };
+        for (const [panel, visible] of Object.entries(show)) {
+            const el = document.querySelector(`.panel[data-panel="${panel}"]`);
+            if (el) el.hidden = !visible;
+        }
+    }
+
+    function updateModifiers() {
+        for (const attr of ABILITIES) {
+            const id = `${attr.toLowerCase()}_mod`;
+            setText(id, `(${formatBonus(cg.attributes[attr].bonus)})`);
+        }
+    }
+
     function updateSheet() {
         reloadClassSelect();
         reloadRaceSelect();
         reloadAbilitySelects();
+        updateModifiers();
+        updateHeadline();
+        updatePanelVisibility();
 
         setText('base_attack_bonus', cg.baseAttackBonus);
         setText('melee_attack_bonus', cg.getMeleeAttackBonus());
         setText('ranged_attack_bonus', cg.getRangedAttackBonus());
-        setText('ac_bonus', cg.attributes.Dexterity.bonus);
+        setText('ac_bonus', formatBonus(cg.attributes.Dexterity.bonus));
         setText('hit_points', cg.getTotalHP());
         setText('spells_per_level', cg.spells);
         setText('death', cg.getDeathRaySave());
@@ -93,22 +128,99 @@
         for (const k of THIEF_SKILL_KEYS) setText(k, cg.thiefSkills[k]);
 
         renderSpecialAbilities();
+
+        save();
+    }
+
+    function snapshot() {
+        const attrs = {};
+        for (const attr of ABILITIES) attrs[attr] = cg.attributes[attr].score;
+        return {
+            name: cg.name,
+            race: cg.race,
+            class: cg.class.name,
+            level: cg.level,
+            switchPrimary: cg.switchPrimary,
+            attributes: attrs,
+            hitPoints: cg.hitPoints,
+        };
+    }
+
+    function save() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot()));
+        } catch (e) {
+            // localStorage unavailable (private mode, etc.) — silently ignore.
+        }
+    }
+
+    function load() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            return JSON.parse(raw);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function applyState(state) {
+        if (!state) return false;
+        cg.name = typeof state.name === 'string' ? state.name : '';
+        cg.setRace(state.race || 'Human');
+        cg.setClass(state.class || 'Fighter');
+        cg.setLevel(parseInt(state.level, 10) || 1);
+        if (state.attributes) {
+            for (const attr of ABILITIES) {
+                const v = parseInt(state.attributes[attr], 10);
+                if (Number.isFinite(v)) cg.setAttribute(attr, v);
+            }
+        }
+        if (typeof state.hitPoints === 'number') cg.hitPoints = state.hitPoints;
+        cg.setSwitchPrimary(!!state.switchPrimary);
+        return true;
+    }
+
+    function applyDefaults() {
+        cg.name = '';
+        cg.setRace('Human');
+        cg.setClass('Fighter');
+        cg.setLevel(1);
+        for (const attr of ABILITIES) cg.setAttribute(attr, 10);
+    }
+
+    function syncControlsFromState() {
+        $('#character_name').value = cg.name;
+        $('#character_race_select').value = cg.race;
+        $('#character_class_select').value = cg.class.name;
+        $('#character_level_select').value = cg.level;
+        $('#switch_primary').checked = cg.switchPrimary;
+        syncAttributeSelects();
     }
 
     function init() {
         buildSelects();
 
-        cg.setRace('Human');
-        cg.setClass('Fighter');
-        cg.setLevel(1);
-        for (const attr of ABILITIES) cg.setAttribute(attr, 10);
-
+        const state = load();
+        if (!applyState(state)) applyDefaults();
+        syncControlsFromState();
         updateSheet();
+
+        $('#character_name').addEventListener('input', (e) => {
+            cg.name = e.target.value;
+            updateHeadline();
+            save();
+        });
 
         $('#roll_ability_scores').addEventListener('click', () => {
             cg.generateScores();
             if (cg.switchPrimary) cg.switchPrimaryAttribute();
             syncAttributeSelects();
+            updateSheet();
+        });
+
+        $('#reroll_hp').addEventListener('click', () => {
+            cg.rerollHitPoints();
             updateSheet();
         });
 
